@@ -2530,5 +2530,233 @@
     "archetypesA": [],
     "archetypesB": [],
     "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r1_0",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 1,
+    "playerA": "p_mtq7yme9c395",
+    "playerB": "p_mx36laut2ru4",
+    "scoreA": 0,
+    "scoreB": 2,
+    "colorsA": [],
+    "colorsB": [
+      "W",
+      "B",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r1_1",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 1,
+    "playerA": "p_mtq7yme9dknv",
+    "playerB": "p_mtq7yme9bjf6",
+    "scoreA": 0,
+    "scoreB": 2,
+    "colorsA": [
+      "W",
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "U",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [
+      "Aggro"
+    ],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r1_2",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 1,
+    "playerA": "p_mtq7yme9feqx",
+    "playerB": "p_mx36lautqsyb",
+    "scoreA": 0,
+    "scoreB": 2,
+    "colorsA": [
+      "U",
+      "B",
+      "G"
+    ],
+    "colorsB": [
+      "U",
+      "B"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [
+      "Snow"
+    ],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r2_3",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 2,
+    "playerA": "p_mtq7yme9c395",
+    "playerB": "p_mtq7yme9bjf6",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [],
+    "colorsB": [
+      "W",
+      "U",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r2_4",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 2,
+    "playerA": "p_mx36lautqsyb",
+    "playerB": "p_mx36laut2ru4",
+    "scoreA": 1,
+    "scoreB": 1,
+    "colorsA": [
+      "U",
+      "B"
+    ],
+    "colorsB": [
+      "W",
+      "B",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [
+      "Snow"
+    ],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r2_5",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 2,
+    "playerA": "p_mtq7yme9dknv",
+    "playerB": "p_mtq7yme9feqx",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "W",
+      "R"
+    ],
+    "colorsB": [
+      "U",
+      "B",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [
+      "Aggro"
+    ],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r3_6",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 3,
+    "playerA": "p_mtq7yme9c395",
+    "playerB": "p_mtq7yme9feqx",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [],
+    "colorsB": [
+      "U",
+      "B",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r3_7",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 3,
+    "playerA": "p_mx36laut2ru4",
+    "playerB": "p_mtq7yme9bjf6",
+    "scoreA": 1,
+    "scoreB": 2,
+    "colorsA": [
+      "W",
+      "B",
+      "G"
+    ],
+    "colorsB": [
+      "W",
+      "U",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36lautyqum_r3_8",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36lautyqum",
+    "tournamentName": "Khaldheim",
+    "round": 3,
+    "playerA": "p_mx36lautqsyb",
+    "playerB": "p_mtq7yme9dknv",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "U",
+      "B"
+    ],
+    "colorsB": [
+      "W",
+      "R"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [
+      "Snow"
+    ],
+    "archetypesB": [
+      "Aggro"
+    ],
+    "note": ""
   }
 ]
