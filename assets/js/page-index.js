@@ -63,12 +63,53 @@
     } else {
       const { standings, matchLog } = EloApp.computeStandings(players, matches, cfg);
 
-      rankingBody.innerHTML = standings
-        .map((s, i) => {
-          const rank = i + 1;
-          const rankClass = rank <= 3 ? `rank-${rank}` : "";
-          const winrate = s.matches > 0 ? Math.round(((s.wins + s.draws * 0.5) / s.matches) * 100) : 0;
-          return `<tr>
+      // Date (YYYY-MM-DD) of each player's most recent match.
+      const lastPlayed = {};
+      matchLog.forEach((m) => {
+        [m.playerA, m.playerB].forEach((id) => {
+          if (!lastPlayed[id] || m.date > lastPlayed[id]) lastPlayed[id] = m.date;
+        });
+      });
+
+      /** YYYY-MM-DD for "today minus N months" (local time). */
+      function cutoffDate(months) {
+        const d = new Date();
+        d.setMonth(d.getMonth() - months);
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      const FILTER_KEY = "elo.standings.activeMonths";
+      let activeMonths = 0; // 0 = show everyone
+      try {
+        const saved = Number(localStorage.getItem(FILTER_KEY));
+        if (saved === 3 || saved === 6) activeMonths = saved;
+      } catch (e) { /* storage unavailable: start unfiltered */ }
+
+      const filterButtons = document.querySelectorAll("#activity-filter .toggle-btn");
+      const filterCount = document.getElementById("filter-count");
+
+      // The filter only changes who is listed: Elo, record and win % are
+      // always computed over the full history, and ranks are renumbered
+      // among the players shown.
+      function renderRanking() {
+        const cutoff = activeMonths ? cutoffDate(activeMonths) : null;
+        const visible = cutoff ? standings.filter((s) => lastPlayed[s.id] && lastPlayed[s.id] >= cutoff) : standings;
+
+        filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.months) === activeMonths)));
+        filterCount.textContent = cutoff ? `Showing ${visible.length} of ${standings.length} players` : "";
+
+        if (visible.length === 0) {
+          rankingBody.innerHTML = `<tr><td colspan="6" class="empty-state">No players active in the last ${activeMonths} months.</td></tr>`;
+          return;
+        }
+
+        rankingBody.innerHTML = visible
+          .map((s, i) => {
+            const rank = i + 1;
+            const rankClass = rank <= 3 ? `rank-${rank}` : "";
+            const winrate = s.matches > 0 ? Math.round(((s.wins + s.draws * 0.5) / s.matches) * 100) : 0;
+            return `<tr>
             <td class="${rankClass}">${rank}</td>
             <td><a class="player-link" href="player.html?id=${encodeURIComponent(s.id)}">${escapeHtml(s.name)}</a></td>
             <td class="num">${fmtElo(s.elo)}</td>
@@ -76,8 +117,22 @@
             <td>${s.wins}-${s.draws}-${s.losses}</td>
             <td class="num">${s.matches > 0 ? winrate + "%" : "—"}</td>
           </tr>`;
-        })
-        .join("");
+          })
+          .join("");
+      }
+
+      // Toggles are mutually exclusive (3 months is a subset of 6):
+      // clicking the active one switches the filter back off.
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const months = Number(btn.dataset.months);
+          activeMonths = activeMonths === months ? 0 : months;
+          try { localStorage.setItem(FILTER_KEY, String(activeMonths)); } catch (e) { /* ignore */ }
+          renderRanking();
+        });
+      });
+
+      renderRanking();
 
       const latest = findLatestTournament(matchLog);
       if (!latest) {

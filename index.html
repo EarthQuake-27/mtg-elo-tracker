@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standings – Playgroup Elo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%83%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=18">
+<link rel="stylesheet" href="assets/css/style.css?v=19">
 </head>
 <body>
 
@@ -29,6 +29,13 @@
   <p class="subtitle">Elo rating computed from every tournament played by the group.</p>
 
   <div id="msg-area"></div>
+
+  <div class="filter-bar" id="activity-filter" role="group" aria-label="Filter by recent activity">
+    <span class="filter-label">Active in the last</span>
+    <button type="button" class="toggle-btn" data-months="3" aria-pressed="false">3 months</button>
+    <button type="button" class="toggle-btn" data-months="6" aria-pressed="false">6 months</button>
+    <span class="filter-count" id="filter-count"></span>
+  </div>
 
   <div class="card">
     <div class="table-scroll">
@@ -90,11 +97,11 @@
   <p class="footer-note">Starting Elo: <span id="cfg-base-elo"></span> · K-factor: <span id="cfg-base-k"></span> (reduced for 1-0/0-1 results)</p>
 </div>
 
-<script src="assets/js/config.js?v=18"></script>
-<script src="assets/js/elo.js?v=18"></script>
-<script src="assets/js/data.js?v=18"></script>
-<script src="assets/js/github-api.js?v=18"></script>
-<script src="assets/js/ui-helpers.js?v=18"></script>
-<script src="assets/js/page-index.js?v=18"></script>
+<script src="assets/js/config.js?v=19"></script>
+<script src="assets/js/elo.js?v=19"></script>
+<script src="assets/js/data.js?v=19"></script>
+<script src="assets/js/github-api.js?v=19"></script>
+<script src="assets/js/ui-helpers.js?v=19"></script>
+<script src="assets/js/page-index.js?v=19"></script>
 </body>
 </html>

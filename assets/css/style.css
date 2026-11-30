@@ -233,6 +233,24 @@ textarea { resize: vertical; min-height: 70px; }
 }
 .choice-btn.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
 
+/* Standings activity filter (pill toggles reusing the choice-btn look) */
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.filter-label { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+.toggle-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+.toggle-btn:hover { border-color: var(--accent); }
+.toggle-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.filter-count { color: var(--text-muted); font-size: 0.85rem; margin-left: auto; }
+
 .form-row { display: flex; gap: 16px; flex-wrap: wrap; }
 .form-row > div { flex: 1; min-width: 200px; }
 
