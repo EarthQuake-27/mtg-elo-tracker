@@ -18,6 +18,9 @@ window.EloApp.CONFIG = {
   //     calculations, not past ones, because Elo is recomputed from
   //     scratch on every page load) ---
   BASE_ELO: 1000,                // starting Elo for every new player
+  NEW_PLAYER_PRIOR_SD: 100,      // players joining after the first event get an estimated rating at
+                                 // the end of their first event; this is its uncertainty ("new ±100")
+                                 // and how strongly it is pulled towards BASE_ELO
   BASE_K: 32,                    // standard K-factor
   SINGLE_GAME_K_MULTIPLIER: 0.9, // reduced K for "short" 1-0 / 0-1 results
 

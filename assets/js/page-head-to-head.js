@@ -65,6 +65,8 @@
           archetypesB: aFirst ? m.archetypesB : m.archetypesA,
           deltaA: aFirst ? m.deltaA : m.deltaB,
           deltaB: aFirst ? m.deltaB : m.deltaA,
+          estA: aFirst ? m.estA : m.estB,
+          estB: aFirst ? m.estB : m.estA,
         };
       });
 
@@ -133,7 +135,7 @@
             <td>${r.scoreA}-${r.scoreB} ${EloApp.resultBadge(r.scoreA, r.scoreB)}</td>
             <td>${colorPips(r.colorsA, r.splashA)}${archetypeLine(r.archetypesA)}</td>
             <td>${colorPips(r.colorsB, r.splashB)}${archetypeLine(r.archetypesB)}</td>
-            <td class="num">${eloDelta(r.deltaA)} / ${eloDelta(r.deltaB)}</td>
+            <td class="num">${eloDelta(r.deltaA, r.estA)} / ${eloDelta(r.deltaB, r.estB)}</td>
           </tr>`;
         })
         .join("");

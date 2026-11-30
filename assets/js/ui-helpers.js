@@ -51,12 +51,23 @@
     return '<span class="badge draw">Draw</span>';
   }
 
-  function eloDelta(delta) {
+  /** `estimated`: a debutant's match in their first event, which has no per-match Elo change. */
+  function eloDelta(delta, estimated) {
+    if (estimated) return '<span class="delta-est" title="First event: the rating is estimated once the tournament is over">est.</span>';
     return `<span class="${delta >= 0 ? "delta-pos" : "delta-neg"}">${delta >= 0 ? "+" : ""}${delta.toFixed(1)}</span>`;
   }
 
   window.EloApp = window.EloApp || {};
+  /** "new ±100" tag for players whose rating is still an estimate (first event only). */
+  function newBadge(stats) {
+    if (!stats || !stats.provisional) return "";
+    const cfg = window.EloApp.CONFIG || {};
+    const margin = cfg.NEW_PLAYER_PRIOR_SD > 0 ? cfg.NEW_PLAYER_PRIOR_SD : 100;
+    return ` <span class="new-badge" title="First event only: this rating is an estimate (±${margin}) and becomes official after the second event">new ±${margin}</span>`;
+  }
+
   window.EloApp.escapeHtml = escapeHtml;
+  window.EloApp.newBadge = newBadge;
   window.EloApp.colorPips = colorPips;
   window.EloApp.archetypeLine = archetypeLine;
   window.EloApp.statBar = statBar;

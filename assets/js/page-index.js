@@ -1,7 +1,7 @@
 (async function () {
   const { EloApp } = window;
   const cfg = EloApp.CONFIG;
-  const { escapeHtml, colorPips, archetypeLine } = EloApp;
+  const { escapeHtml, colorPips, archetypeLine, newBadge } = EloApp;
   document.getElementById("brand-name").textContent = cfg.SITE_NAME;
   document.getElementById("cfg-base-elo").textContent = cfg.BASE_ELO;
   document.getElementById("cfg-base-k").textContent = cfg.BASE_K;
@@ -111,7 +111,7 @@
             const winrate = s.matches > 0 ? Math.round(((s.wins + s.draws * 0.5) / s.matches) * 100) : 0;
             return `<tr>
             <td class="${rankClass}">${rank}</td>
-            <td><a class="player-link" href="player.html?id=${encodeURIComponent(s.id)}">${escapeHtml(s.name)}</a></td>
+            <td><a class="player-link" href="player.html?id=${encodeURIComponent(s.id)}">${escapeHtml(s.name)}</a>${newBadge(s)}</td>
             <td class="num">${fmtElo(s.elo)}</td>
             <td class="num">${s.matches}</td>
             <td>${s.wins}-${s.draws}-${s.losses}</td>
@@ -176,9 +176,9 @@
               <td><a href="player.html?id=${encodeURIComponent(m.playerA)}">${escapeHtml(m.nameA)}</a> ${outcomeBadge(sa)} vs ${outcomeBadge(sb)} <a href="player.html?id=${encodeURIComponent(m.playerB)}">${escapeHtml(m.nameB)}</a></td>
               <td>${m.scoreA} - ${m.scoreB}</td>
               <td class="num">
-                <span class="${m.deltaA >= 0 ? "delta-pos" : "delta-neg"}">${m.deltaA >= 0 ? "+" : ""}${m.deltaA.toFixed(1)}</span>
+                ${EloApp.eloDelta(m.deltaA, m.estA)}
                 /
-                <span class="${m.deltaB >= 0 ? "delta-pos" : "delta-neg"}">${m.deltaB >= 0 ? "+" : ""}${m.deltaB.toFixed(1)}</span>
+                ${EloApp.eloDelta(m.deltaB, m.estB)}
               </td>
             </tr>`;
           })

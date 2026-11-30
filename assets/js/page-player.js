@@ -33,7 +33,7 @@
     const stats = standings.find((s) => s.id === playerId);
 
     document.title = `${player.name} – ${cfg.SITE_NAME}`;
-    document.getElementById("player-name").textContent = player.name;
+    document.getElementById("player-name").innerHTML = EloApp.escapeHtml(player.name) + EloApp.newBadge(stats);
     document.getElementById("player-subtitle").textContent = player.joined
       ? `In the group since ${player.joined}`
       : "";
@@ -212,7 +212,7 @@
             <td>${myScore}-${oppScore} ${EloApp.resultBadge(myScore, oppScore)}</td>
             <td>${colorPips(myColors, mySplash)}${archetypeLine(myArchetypes)}</td>
             <td>${colorPips(oppColors, oppSplash)}${archetypeLine(oppArchetypes)}</td>
-            <td class="num">${EloApp.eloDelta(delta)}</td>
+            <td class="num">${EloApp.eloDelta(delta, isA ? m.estA : m.estB)}</td>
           </tr>`;
         })
         .join("");

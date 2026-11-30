@@ -48,7 +48,7 @@
           <td>${roundLabel}</td>
           <td><a href="player.html?id=${encodeURIComponent(m.playerA)}">${escapeHtml(m.nameA)}</a> ${outcomeBadge(sa)} vs ${outcomeBadge(sb)} <a href="player.html?id=${encodeURIComponent(m.playerB)}">${escapeHtml(m.nameB)}</a></td>
           <td>${m.scoreA} - ${m.scoreB}</td>
-          <td class="num">${eloDelta(m.deltaA)} / ${eloDelta(m.deltaB)}</td>
+          <td class="num">${eloDelta(m.deltaA, m.estA)} / ${eloDelta(m.deltaB, m.estB)}</td>
         </tr>`;
       })
       .join("");

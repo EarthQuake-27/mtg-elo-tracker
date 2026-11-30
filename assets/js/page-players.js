@@ -39,7 +39,7 @@
       playersBody.innerHTML = standings
         .map(
           (s) => `<tr>
-            <td><a class="player-link" href="player.html?id=${encodeURIComponent(s.id)}">${escapeHtml(s.name)}</a></td>
+            <td><a class="player-link" href="player.html?id=${encodeURIComponent(s.id)}">${escapeHtml(s.name)}</a>${EloApp.newBadge(s)}</td>
             <td class="num">${Math.round(s.elo)}</td>
             <td class="num">${s.matches}</td>
             <td>${s.joined || "—"}</td>

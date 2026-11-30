@@ -50,8 +50,9 @@ ovunque il torneo viene mostrato compare solo la data):
 
 ## Come funziona il calcolo dell'Elo
 
-- Ogni nuovo giocatore parte da **1000** punti Elo (modificabile in
-  `assets/js/config.js`).
+- Il punto di riferimento è **1000** punti Elo (modificabile in
+  `assets/js/config.js`): i fondatori partono da lì, i giocatori che arrivano
+  dopo ricevono una stima a fine primo torneo (vedi sotto).
 - Ogni match vale come **una partita di scacchi**: chi vince guadagna punti,
   chi perde ne perde, in base alla differenza di Elo attesa.
 - **Pareggio** (1-1 o 0-0): 0.5 punti a testa, nessun vincitore.
@@ -59,6 +60,18 @@ ovunque il torneo viene mostrato compare solo la data):
   0-2, 1-2, 1-1, 0-0). Per i risultati **corti** (1-0 / 0-1, cioè una sola
   partita giocata) il K-factor è ridotto al **90%**, perché un singolo game
   è meno rappresentativo di un Bo3 completo.
+- **Nuovi giocatori** (chi entra dopo il primo torneo del gruppo): durante il
+  loro primo torneo non hanno un Elo. A fine torneo ricevono un livello
+  **stimato** dai loro risultati, tenendo conto della forza degli avversari
+  incontrati e "tirando" il valore verso 1000 (3 partite dicono poco). Fino al
+  secondo torneo il valore è **provvisorio** e il sito mostra il badge
+  **new ±100**; dal secondo torneo in poi sono giocatori normali. I veterani
+  che li affrontano vengono aggiornati contro questo livello stimato, non
+  contro un 1000 "alla cieca": perdere contro un principiante fa perdere
+  poco, batterlo fa guadagnare poco (e viceversa per un principiante forte).
+  I **fondatori** (chi ha giocato il primissimo torneo) partono da 1000 e
+  sono valutati partita per partita. L'incertezza e la forza del "tirare
+  verso 1000" si regolano con `NEW_PLAYER_PRIOR_SD` in `assets/js/config.js`.
 - L'Elo **non è salvato da nessuna parte**: viene ricalcolato da zero ogni
   volta, rigiocando tutto lo storico partite in ordine di data. Questo
   significa che classifica e statistiche sono sempre coerenti, anche se
