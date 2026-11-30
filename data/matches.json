@@ -2305,5 +2305,230 @@
     "archetypesA": [],
     "archetypesB": [],
     "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r1_0",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 1,
+    "playerA": "p_mtq7yme9feqx",
+    "playerB": "p_mv5ezebcueb1",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "U",
+      "R",
+      "G"
+    ],
+    "colorsB": [
+      "W",
+      "U",
+      "R"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r1_1",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 1,
+    "playerA": "p_mtq7yme9bjf6",
+    "playerB": "p_mx36d736zcb3",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "B",
+      "R",
+      "G"
+    ],
+    "colorsB": [
+      "W",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r1_2",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 1,
+    "playerA": "p_mx36d736t43h",
+    "playerB": "p_muabgikw25j0",
+    "scoreA": 0,
+    "scoreB": 1,
+    "colorsA": [
+      "W",
+      "G"
+    ],
+    "colorsB": [
+      "B",
+      "R"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r2_3",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 2,
+    "playerA": "p_mtq7yme9feqx",
+    "playerB": "p_mtq7yme9bjf6",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "U",
+      "R",
+      "G"
+    ],
+    "colorsB": [
+      "B",
+      "R",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r2_4",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 2,
+    "playerA": "p_muabgikw25j0",
+    "playerB": "p_mx36d736zcb3",
+    "scoreA": 1,
+    "scoreB": 0,
+    "colorsA": [
+      "B",
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r2_5",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 2,
+    "playerA": "p_mv5ezebcueb1",
+    "playerB": "p_mx36d736t43h",
+    "scoreA": 1,
+    "scoreB": 1,
+    "colorsA": [
+      "W",
+      "U",
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r3_6",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 3,
+    "playerA": "p_mtq7yme9feqx",
+    "playerB": "p_muabgikw25j0",
+    "scoreA": 1,
+    "scoreB": 2,
+    "colorsA": [
+      "U",
+      "R",
+      "G"
+    ],
+    "colorsB": [
+      "B",
+      "R"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r3_7",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 3,
+    "playerA": "p_mtq7yme9bjf6",
+    "playerB": "p_mx36d736t43h",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "B",
+      "R",
+      "G"
+    ],
+    "colorsB": [
+      "W",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mx36d8hdersl_r3_8",
+    "date": "2026-11-30",
+    "tournamentId": "t_mx36d8hdersl",
+    "tournamentName": "Reality Fracture",
+    "round": 3,
+    "playerA": "p_mv5ezebcueb1",
+    "playerB": "p_mx36d736zcb3",
+    "scoreA": 1,
+    "scoreB": 0,
+    "colorsA": [
+      "W",
+      "U",
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
   }
 ]
