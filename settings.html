@@ -3,62 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://*.workers.dev; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <title>Settings – Playgroup Elo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%83%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1f27'/%3E%3Cpath d='M6 23h6v-7H6zm7 0h6V9h-6zm7 0h6V13h-6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
+<script defer src="assets/js/config.js?v=24"></script>
+<script defer src="assets/js/elo.js?v=24"></script>
+<script defer src="assets/js/app.js?v=24"></script>
+<script defer src="assets/js/insights.js?v=24"></script>
+<script defer src="assets/js/pages.js?v=24"></script>
 </head>
-<body>
-
-<nav class="navbar">
-  <div class="navbar-inner">
-    <a class="brand" href="index.html">🃏 <span id="brand-name">Playgroup Elo</span></a>
-    <div class="nav-links">
-      <a href="index.html">Standings</a>
-      <a href="players.html">Players</a>
-      <a href="head-to-head.html">Head to Head</a>
-      <a href="archetypes.html">Archetypes</a>
-      <a href="tournaments.html">Tournaments</a>
-      <a href="new-tournament.html">New Tournament</a>
-      <a href="settings.html" class="active">Settings</a>
-    </div>
-  </div>
-</nav>
-
-<div class="container">
-  <h1>Settings</h1>
-  <p class="subtitle">Configure the GitHub token that lets this browser save new tournaments and players. Only needed by whoever enters the data (typically just you) — visitors don't need it.</p>
-
-  <div class="card">
-    <h2 style="margin-top:0;">GitHub access token</h2>
-    <p>The token is saved <strong>only in this browser's localStorage</strong>, on this device. It is never shared with anyone except GitHub's official API. Don't enter it on shared or public computers.</p>
-
-    <label for="gh-token">Personal Access Token</label>
-    <input type="password" id="gh-token" placeholder="github_pat_xxx...">
-
-    <div id="settings-msg"></div>
-
-    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
-      <button class="btn" id="save-token-btn">Save token</button>
-      <button class="btn secondary" id="test-token-btn">Test connection</button>
-      <button class="btn danger" id="clear-token-btn">Remove token</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 style="margin-top:0;">How to create the token (one time)</h2>
-    <ol>
-      <li>Go to <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> ("fine-grained" tokens, safer than classic ones).</li>
-      <li>Under <strong>"Repository access"</strong> choose <strong>"Only select repositories"</strong> and pick only this site's repository (e.g. <code>mtg-elo-tracker</code>).</li>
-      <li>Under <strong>"Permissions" → "Repository permissions"</strong> set <strong>"Contents"</strong> to <strong>"Read and write"</strong>. Leave everything else off.</li>
-      <li>Generate the token and copy it right away (GitHub only shows it once).</li>
-      <li>Paste it above and click <strong>"Save token"</strong>, then <strong>"Test connection"</strong>.</li>
-    </ol>
-    <p class="footer-note" style="text-align:left;">Make sure you've already edited <code>assets/js/config.js</code> with your GitHub username and the repository name, otherwise the test will fail.</p>
-  </div>
-</div>
-
-<script src="assets/js/config.js?v=22"></script>
-<script src="assets/js/github-api.js?v=22"></script>
-<script src="assets/js/page-settings.js?v=22"></script>
+<body data-page="settings">
+<a class="skip" href="#main">Skip to content</a>
+<header></header>
+<main id="main">
+  <p class="muted">Loading…</p>
+  <noscript>This site needs JavaScript to compute the standings.</noscript>
+</main>
 </body>
 </html>

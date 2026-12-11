@@ -2308,7 +2308,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r1_0",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 1,
@@ -2334,7 +2334,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r1_1",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 1,
@@ -2359,7 +2359,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r1_2",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 1,
@@ -2383,7 +2383,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r2_3",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 2,
@@ -2409,7 +2409,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r2_4",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 2,
@@ -2433,7 +2433,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r2_5",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 2,
@@ -2458,7 +2458,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r3_6",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 3,
@@ -2483,7 +2483,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r3_7",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 3,
@@ -2508,7 +2508,7 @@
   },
   {
     "id": "t_mx36d8hdersl_r3_8",
-    "date": "2026-11-30",
+    "date": "2026-11-16",
     "tournamentId": "t_mx36d8hdersl",
     "tournamentName": "Reality Fracture",
     "round": 3,
@@ -2541,7 +2541,12 @@
     "playerB": "p_mx36laut2ru4",
     "scoreA": 0,
     "scoreB": 2,
-    "colorsA": [],
+    "colorsA": [
+      "W",
+      "U",
+      "R",
+      "G"
+    ],
     "colorsB": [
       "W",
       "B",
@@ -2617,7 +2622,12 @@
     "playerB": "p_mtq7yme9bjf6",
     "scoreA": 2,
     "scoreB": 0,
-    "colorsA": [],
+    "colorsA": [
+      "W",
+      "U",
+      "R",
+      "G"
+    ],
     "colorsB": [
       "W",
       "U",
@@ -2693,7 +2703,12 @@
     "playerB": "p_mtq7yme9feqx",
     "scoreA": 2,
     "scoreB": 0,
-    "colorsA": [],
+    "colorsA": [
+      "W",
+      "U",
+      "R",
+      "G"
+    ],
     "colorsB": [
       "U",
       "B",

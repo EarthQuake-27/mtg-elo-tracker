@@ -10,6 +10,11 @@ window.EloApp.CONFIG = {
   GITHUB_REPO: "mtg-elo-tracker",       // name of the GitHub repository
   GITHUB_BRANCH: "main",
 
+  // URL of the Cloudflare Worker that lets people WITHOUT a GitHub account
+  // save tournaments with the group password (see README.md and /worker).
+  // Leave empty ("") to disable: then only people with a GitHub token can save.
+  SUBMIT_URL: "",
+
   // --- Customization ---
   SITE_NAME: "Playgroup Elo",           // name of your play group
 

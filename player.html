@@ -3,126 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Player Stats – Playgroup Elo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%83%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=22">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://*.workers.dev; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Player stats – Playgroup Elo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1f27'/%3E%3Cpath d='M6 23h6v-7H6zm7 0h6V9h-6zm7 0h6V13h-6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
+<script defer src="assets/js/config.js?v=24"></script>
+<script defer src="assets/js/elo.js?v=24"></script>
+<script defer src="assets/js/app.js?v=24"></script>
+<script defer src="assets/js/insights.js?v=24"></script>
+<script defer src="assets/js/pages.js?v=24"></script>
 </head>
-<body>
-
-<nav class="navbar">
-  <div class="navbar-inner">
-    <a class="brand" href="index.html">🃏 <span id="brand-name">Playgroup Elo</span></a>
-    <div class="nav-links">
-      <a href="index.html">Standings</a>
-      <a href="players.html" class="active">Players</a>
-      <a href="head-to-head.html">Head to Head</a>
-      <a href="archetypes.html">Archetypes</a>
-      <a href="tournaments.html">Tournaments</a>
-      <a href="new-tournament.html">New Tournament</a>
-      <a href="settings.html">Settings</a>
-    </div>
-  </div>
-</nav>
-
-<div class="container">
-  <div id="msg-area"></div>
-
-  <div id="player-content" style="display:none;">
-    <h1 id="player-name">—</h1>
-    <p class="subtitle" id="player-subtitle">—</p>
-
-    <div class="stat-grid">
-      <div class="stat-tile"><div class="label">Current Elo</div><div class="value" id="stat-elo">—</div></div>
-      <div class="stat-tile"><div class="label">Rank</div><div class="value" id="stat-rank">—</div></div>
-      <div class="stat-tile"><div class="label">Matches</div><div class="value" id="stat-matches">—</div></div>
-      <div class="stat-tile"><div class="label">W - D - L</div><div class="value" id="stat-record">—</div></div>
-      <div class="stat-tile"><div class="label">Win rate</div><div class="value" id="stat-winrate">—</div></div>
-      <div class="stat-tile"><div class="label">Games (W-L)</div><div class="value" id="stat-games">—</div></div>
-      <div class="stat-tile"><div class="label">Splash rate</div><div class="value" id="stat-splashrate">—</div></div>
-    </div>
-
-    <div class="card">
-      <div id="record-bar"></div>
-    </div>
-
-    <h2>Elo Over Time</h2>
-    <div class="card">
-      <div id="elo-chart"></div>
-    </div>
-
-    <h2>Colors Played</h2>
-    <p class="subtitle" id="deck-count-note"></p>
-    <div class="donut-grid">
-      <div>
-        <p class="donut-caption">Main colors</p>
-        <div class="card" id="color-main-donut-card"></div>
-      </div>
-      <div>
-        <p class="donut-caption">Splash</p>
-        <div class="card" id="color-splash-donut-card"></div>
-      </div>
-    </div>
-
-    <h2>Win Rate by Color</h2>
-    <p class="subtitle">Win rate across every round played with that color in the deck, main or splash. Slice size = win rate; a color never won with has no slice.</p>
-    <div class="card" id="color-winrate-card"></div>
-
-    <h2>Colors per Deck</h2>
-    <p class="subtitle">How many colors the deck's main colors used, and how often a splash was added (based on main colors only, so a 2-color deck with a splash still counts as 2-color).</p>
-    <div class="card" id="color-dist-card"></div>
-
-    <h2>Archetypes Played</h2>
-    <p class="subtitle">A deck can carry more than one tag (e.g. Reanimator + Control), so percentages don't need to add up to 100%.</p>
-    <div class="card" id="archetype-card"></div>
-
-    <h2>Tournaments</h2>
-    <p class="subtitle">One row per tournament, with the combined record and the Elo change across all its rounds.</p>
-    <div class="card">
-      <div class="table-scroll">
-        <table id="tournaments-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Tournament</th>
-              <th>Deck</th>
-              <th>Record</th>
-              <th class="num">Elo</th>
-            </tr>
-          </thead>
-          <tbody id="tournaments-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <h2>Match History</h2>
-    <p class="subtitle">Round-by-round detail.</p>
-    <div class="card">
-      <div class="table-scroll">
-        <table id="matches-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Opponent</th>
-              <th>Result</th>
-              <th>Deck</th>
-              <th>Opponent's Deck</th>
-              <th class="num">Δ Elo</th>
-            </tr>
-          </thead>
-          <tbody id="matches-body"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="assets/js/config.js?v=22"></script>
-<script src="assets/js/elo.js?v=22"></script>
-<script src="assets/js/data.js?v=22"></script>
-<script src="assets/js/github-api.js?v=22"></script>
-<script src="assets/js/sparkline.js?v=22"></script>
-<script src="assets/js/donut-chart.js?v=22"></script>
-<script src="assets/js/ui-helpers.js?v=22"></script>
-<script src="assets/js/page-player.js?v=22"></script>
+<body data-page="player">
+<a class="skip" href="#main">Skip to content</a>
+<header></header>
+<main id="main">
+  <p class="muted">Loading…</p>
+  <noscript>This site needs JavaScript to compute the standings.</noscript>
+</main>
 </body>
 </html>

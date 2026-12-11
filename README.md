@@ -23,30 +23,27 @@ tutto il torneo. Il form **Nuovo Torneo** rispecchia questo (più un **nome
 del torneo** facoltativo, es. "Friday Night Magic" — se lo lasci vuoto,
 ovunque il torneo viene mostrato compare solo la data):
 
-1. **Partecipanti**: scrivi il nome di ognuno (una casella con suggerimenti —
-   se il nome esiste già te lo propone, altrimenti verrà creato un nuovo
-   giocatore automaticamente) e scegli i colori del suo mazzo, una volta sola
-   per tutto il torneo: **colori principali** (da 1 a 5), fino a 2 **colori
-   di splash** (colori giocati "in prestito", diversi dai principali — es.
-   mazzo Blu-Nero con uno splash di Bianco), e uno o più **tag di archetipo**
-   opzionali (Aggro, Control, Midrange, Combo, Reanimator...). Un mazzo può
-   avere più tag insieme — un "Reanimator-Control" si registra come due tag
-   separati, **Reanimator** + **Control** (scrivi il primo, premi Invio o
-   clicca il suggerimento, poi scrivi il secondo): così nelle statistiche
-   ogni tag conta per sé e resta confrontabile con gli altri mazzi, invece
-   di creare una categoria isolata "Reanimator-Control" che non si può
-   confrontare con nessuno. Anche i tag funzionano con suggerimenti
-   standardizzati come i nomi dei giocatori — se scrivi "agro" ti propone
-   comunque "Aggro" già usato in precedenza, anche con un piccolo errore di
-   battitura. La lista di partenza è in `assets/js/config.js`
-   (`DEFAULT_ARCHETYPES`), modificabile a piacere; ogni nuovo tag scritto
-   durante l'inserimento entra automaticamente nei suggerimenti futuri.
-   Righe libere da aggiungere/rimuovere: tipicamente 8, ma vanno bene anche
-   6, 10 o qualsiasi numero.
-2. **Risultati**: per ogni turno inserisci i vari incontri (giocatore A vs
-   giocatore B) e il punteggio di ciascuno, come prima.
+1. **Chi ha giocato**: tocca i nomi dei giocatori già registrati; chi è nuovo
+   lo aggiungi dal campo **Someone new** (viene creato automaticamente). Per
+   ognuno scegli, una volta sola per tutto il torneo: **colori principali**
+   (da 1 a 5, facoltativi), fino a 2 **colori di splash** (colori giocati "in
+   prestito", diversi dai principali — es. mazzo Blu-Nero con uno splash di
+   Bianco) e uno o più **tag di archetipo** facoltativi (Aggro, Control,
+   Midrange, Combo, Reanimator...). Un mazzo può avere più tag: un
+   "Reanimator-Control" si registra come **Reanimator** + **Control** (scrivi
+   il primo, premi Invio, poi il secondo — oppure separali con una virgola),
+   così ogni tag conta per sé nelle statistiche. Mentre scrivi, il campo
+   suggerisce i tag già usati; maiuscole e minuscole vengono uniformate, i
+   refusi no. La lista di partenza è in `assets/js/config.js`
+   (`DEFAULT_ARCHETYPES`).
+2. **Risultati**: per ogni turno scegli i due giocatori di ogni incontro e
+   tocca il punteggio (2-0, 2-1, 1-1...).
 3. Un solo click salva tutto il torneo in blocco (uno o due commit in tutto,
    non uno per partita).
+
+Quello che inserisci resta salvato come **bozza** nel browser finché non salvi
+il torneo (o premi **Discard draft**): puoi chiudere la pagina e riprendere.
+Se il salvataggio si interrompe, ripremi **Save tournament**: non crea doppioni.
 
 ## Come funziona il calcolo dell'Elo
 
@@ -80,16 +77,22 @@ ovunque il torneo viene mostrato compare solo la data):
 ## Struttura del progetto
 
 ```
-index.html          → Classifica generale
+index.html          → Classifica generale, podio, andamento, record e colori del gruppo
 players.html         → Elenco giocatori + form per aggiungerne di nuovi
 player.html          → Statistiche individuali (?id=...)
 head-to-head.html     → Scontri diretti tra due giocatori (?a=id&b=id)
 archetypes.html       → Statistiche globali sugli archetipi (occorrenze + winrate)
 tournaments.html      → Elenco di tutti i tornei, con classifica finale e dettaglio turno per turno
 new-tournament.html   → Form per registrare un nuovo torneo (partecipanti + risultati turno per turno)
-settings.html        → Configurazione del token GitHub (solo per chi inserisce i dati)
+settings.html        → Password di gruppo o token GitHub (solo per chi inserisce i dati)
 assets/css/style.css  → Stile del sito
-assets/js/            → Logica (motore Elo, caricamento dati, API GitHub)
+assets/js/config.js   → Impostazioni del gruppo e parametri Elo
+assets/js/elo.js      → Motore Elo e statistiche
+assets/js/app.js      → Parti comuni: intestazione, caricamento e salvataggio dati
+assets/js/pages.js    → Contenuto delle pagine
+assets/js/insights.js → Forma recente, serie, record, avversari e rivalità
+assets/js/new-tournament.js → Form del torneo
+worker/worker.js      → Servizio Cloudflare che permette agli altri di salvare i tornei con la password di gruppo (vedi sezione 3)
 data/players.json     → Elenco giocatori
 data/matches.json     → Storico partite
 ```
@@ -177,18 +180,21 @@ salvare davvero i dati nel repository, serve un token personale che solo tu
 3. In **"Permissions" → "Repository permissions"** imposta **"Contents"** su
    **"Read and write"**. Lascia tutto il resto disattivato.
 4. Genera il token e **copialo subito** (GitHub lo mostra una sola volta).
-5. Vai sul tuo sito pubblicato → **Impostazioni** → incolla il token → **Salva
-   token** → **Verifica connessione**.
+5. Vai sul tuo sito pubblicato → **Settings** → **Admin: GitHub token** →
+   incolla il token → **Save token** → **Test connection**.
 
 Il token resta salvato solo nel browser che stai usando in quel momento (nel
 suo localStorage): se apri il sito da un altro computer o telefono dovrai
 incollarlo di nuovo lì. Non condividerlo con nessuno: chi lo possiede può
 modificare i dati del gruppo.
+Il token è leggibile da ogni sito pubblicato sotto lo stesso indirizzo
+`earthquake-27.github.io`, non solo da questo: dagli una scadenza e accesso al
+solo repository.
 
 ### Passo 7 — Registra il primo torneo
-1. Vai su **Nuovo Torneo**: scrivi i nomi dei partecipanti (vengono creati al
-   volo se non esistono ancora) e i colori dei loro mazzi.
-2. Passa a "risultati" e inserisci i match di ogni turno.
+1. Vai su **Nuovo Torneo**: tocca o aggiungi i partecipanti e indica i colori
+   dei loro mazzi.
+2. Premi **Enter results** e inserisci i match di ogni turno.
 3. Ogni salvataggio crea un **commit automatico** nel repository: puoi
    sempre vedere lo storico completo delle modifiche nella scheda
    **"Commits"** di GitHub.
@@ -199,7 +205,88 @@ modificare i dati del gruppo.
 ### Passo 8 — Condividi il link
 Manda l'URL di GitHub Pages ai tuoi amici: potranno consultare classifica e
 statistiche da telefono o computer, in sola lettura. Solo chi ha configurato
-un token (in genere solo tu) può inserire nuovi risultati.
+un token (in genere solo tu) può inserire nuovi risultati — oppure, se hai
+attivato la sezione 3, chiunque conosca la **password di gruppo**.
+
+---
+
+## 3. Far inserire i risultati anche agli altri (senza account GitHub)
+
+Con il solo token del passo 6, chi inserisce i dati deve avere un token
+GitHub. Per far salvare i tornei a **chiunque nel gruppo**, anche senza
+account GitHub, si usa un piccolo servizio gratuito su **Cloudflare**
+(un "Worker", codice in `worker/worker.js`):
+
+```
+Form del sito ──(password di gruppo)──▶ Worker Cloudflare ──(token GitHub segreto)──▶ commit nel repo
+```
+
+- Il tuo token GitHub vive **solo dentro il Worker**, non nel browser di nessuno.
+- Gli altri inseriscono **una volta sola** la password di gruppo in
+  **Impostazioni** (resta salvata nel loro browser) e poi usano **Nuovo
+  Torneo** normalmente.
+- Il Worker può solo **aggiungere** tornei e giocatori (mai modificare o
+  cancellare l'esistente) e controlla che i dati siano validi. Ogni
+  inserimento è un normale commit: se qualcuno sbaglia o fa scherzi, lo
+  annulli da GitHub (`git revert`). I commit fatti così hanno nel messaggio
+  la dicitura "(via web form)".
+- Se la password gira troppo, la cambi in 1 minuto da Cloudflare (passo C)
+  e la ridai solo a chi vuoi.
+
+### Passo A — Crea l'account Cloudflare (gratuito)
+1. Vai su [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up).
+2. Inserisci email e password, conferma l'email che ti arriva.
+3. Non serve carta di credito, né un dominio: il piano gratuito basta e
+   avanza (100.000 richieste al giorno).
+
+### Passo B — Crea il Worker
+1. Nel menu a sinistra: **Compute (Workers) → Workers & Pages** →
+   **Create application** → **Create Worker** (se ti propone "Start with
+   Hello World!" va bene).
+2. Chiamalo `mtg-elo-submit` e premi **Deploy**.
+3. Premi **Edit code**: cancella tutto il codice di esempio, incolla **tutto**
+   il contenuto di `worker/worker.js` e premi **Deploy** (in alto a destra).
+4. Torna sulla pagina del Worker: sotto il nome trovi il suo indirizzo,
+   tipo `https://mtg-elo-submit.TUO-NOME.workers.dev`. Copialo: serve al
+   passo D.
+
+### Passo C — Imposta le variabili e i segreti
+Nel Worker: **Settings → Variables and Secrets → Add**. Aggiungine **6**:
+
+| Nome | Tipo | Valore |
+|---|---|---|
+| `GITHUB_OWNER` | Text | `EarthQuake-27` |
+| `GITHUB_REPO` | Text | `mtg-elo-tracker` |
+| `GITHUB_BRANCH` | Text | `main` |
+| `ALLOWED_ORIGINS` | Text | `https://earthquake-27.github.io` (l'indirizzo del sito, **senza** `/mtg-elo-tracker` e senza `/` finale). Se vuoi provare anche in locale: `https://earthquake-27.github.io,http://localhost:8000` |
+| `GITHUB_TOKEN` | **Secret** | un token GitHub nuovo, creato come nel passo 6 (solo questo repository, "Contents: Read and write"); scegli una scadenza lunga (es. 1 anno) e segnati di rinnovarlo |
+| `GROUP_PASSWORD` | **Secret** | la password di gruppo che scegli tu (**lunga e casuale**: il Worker non limita il numero di tentativi, e chi la conosce può aggiungere tornei) |
+
+Premi **Deploy** per applicare le modifiche.
+
+### Passo D — Collega il sito al Worker
+1. Apri `assets/js/config.js` e metti l'indirizzo del Worker:
+   ```js
+   SUBMIT_URL: "https://mtg-elo-submit.TUO-NOME.workers.dev",
+   ```
+2. Se l'indirizzo **non** finisce con `.workers.dev` (dominio tuo), aggiungilo
+   anche a `connect-src` nella riga `Content-Security-Policy` di tutte le
+   pagine `.html`, altrimenti il browser blocca il salvataggio.
+3. Fai commit e push (GitHub Pages si aggiorna in 1-2 minuti).
+
+### Passo E — Prova e condividi
+1. Sul sito vai su **Impostazioni** → **Group password** → incolla la
+   password → **Save password**.
+2. Prova a inserire un torneo da **Nuovo Torneo** e controlla il commit su GitHub.
+3. Manda agli amici il link del sito e la password: devono solo fare il
+   passo 1 (una volta per browser/telefono).
+
+> **Cambiare la password**: Cloudflare → Worker → Settings → Variables and
+> Secrets → `GROUP_PASSWORD` → Edit → Deploy. Chi ha la vecchia riceverà
+> "Wrong group password" e dovrà inserire la nuova in Impostazioni.
+> **Se non funziona**: "This site is not allowed" = `ALLOWED_ORIGINS`
+> sbagliato; "Could not read data/... from GitHub" = token GitHub scaduto
+> o senza permesso "Contents: Read and write" su questo repo.
 
 ---
 
@@ -207,9 +294,10 @@ un token (in genere solo tu) può inserire nuovi risultati.
 
 - **Backup**: i tuoi dati sono già al sicuro nello storico Git — ogni
   modifica è un commit recuperabile.
-- **Più persone che inseriscono risultati**: puoi generare un token
-  fine-grained separato per ogni persona di cui ti fidi, con lo stesso
-  permesso "Contents: Read and write" solo su questo repository.
+- **Più persone che inseriscono risultati**: vedi la sezione 3 (password di
+  gruppo, senza account GitHub). In alternativa puoi generare un token
+  fine-grained per ogni persona di cui ti fidi, con "Contents: Read and
+  write" solo su questo repository.
 - **Modificare l'Elo iniziale o il K-factor**: cambiali in
   `assets/js/config.js`. Attenzione: essendo l'Elo ricalcolato da zero ogni
   volta, la modifica si applica retroattivamente a tutto lo storico.
@@ -220,7 +308,7 @@ un token (in genere solo tu) può inserire nuovi risultati.
 - **Se dopo un aggiornamento il sito sembra "vecchio"** (una pagina non
   riflette l'ultima modifica pubblicata): tutti i file `.css` e `.js` sono
   richiamati con un numero di versione in fondo all'indirizzo (es.
-  `style.css?v=2`), proprio per evitare che il browser tenga in cache una
+  `style.css?v=24`), proprio per evitare che il browser tenga in cache una
   versione superata. Se noti ancora qualcosa di vecchio, prova prima un
   hard refresh (`Cmd+Option+R` su Safari, `Cmd+Shift+R` su Chrome) — se il
   problema persiste, dillo così alzo quel numero di versione in tutte le
