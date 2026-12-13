@@ -3097,5 +3097,452 @@
     "archetypesA": [],
     "archetypesB": [],
     "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r1_0",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 1,
+    "playerA": "p_mtq7yme9feqx",
+    "playerB": "p_muu7ctq2vonk",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "W",
+      "B",
+      "G"
+    ],
+    "colorsB": [
+      "U",
+      "B"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r1_1",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 1,
+    "playerA": "p_mtq7yme9c395",
+    "playerB": "p_mtq7yme9o5zi",
+    "scoreA": 0,
+    "scoreB": 2,
+    "colorsA": [
+      "W",
+      "R"
+    ],
+    "colorsB": [
+      "U",
+      "B",
+      "G"
+    ],
+    "splashA": [
+      "B"
+    ],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r1_2",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 1,
+    "playerA": "p_mx36laut2ru4",
+    "playerB": "p_muabgikw25j0",
+    "scoreA": 1,
+    "scoreB": 0,
+    "colorsA": [
+      "U",
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [
+      "U"
+    ],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r1_3",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 1,
+    "playerA": "p_mxj8g8y0jwjy",
+    "playerB": "p_mx36d736t43h",
+    "scoreA": 1,
+    "scoreB": 0,
+    "colorsA": [
+      "R",
+      "G"
+    ],
+    "colorsB": [
+      "U",
+      "B"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r1_4",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 1,
+    "playerA": "p_mxm5rx9g0lfb",
+    "playerB": "p_mtq7yme9dknv",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "U",
+      "B"
+    ],
+    "colorsB": [
+      "W",
+      "B"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r1_5",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 1,
+    "playerA": "p_mxm5qbfy98my",
+    "playerB": "p_mx36d736zcb3",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "U"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r2_6",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 2,
+    "playerA": "p_mtq7yme9c395",
+    "playerB": "p_mtq7yme9feqx",
+    "scoreA": 0,
+    "scoreB": 2,
+    "colorsA": [
+      "W",
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "B",
+      "G"
+    ],
+    "splashA": [
+      "B"
+    ],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r2_7",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 2,
+    "playerA": "p_mxm5qbfy98my",
+    "playerB": "p_mx36laut2ru4",
+    "scoreA": 0,
+    "scoreB": 2,
+    "colorsA": [
+      "R"
+    ],
+    "colorsB": [
+      "U",
+      "R"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r2_8",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 2,
+    "playerA": "p_muu7ctq2vonk",
+    "playerB": "p_mxj8g8y0jwjy",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "U",
+      "B"
+    ],
+    "colorsB": [
+      "R",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r2_9",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 2,
+    "playerA": "p_mtq7yme9o5zi",
+    "playerB": "p_mx36d736t43h",
+    "scoreA": 1,
+    "scoreB": 1,
+    "colorsA": [
+      "U",
+      "B",
+      "G"
+    ],
+    "colorsB": [
+      "U",
+      "B"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r2_10",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 2,
+    "playerA": "p_mx36d736zcb3",
+    "playerB": "p_mtq7yme9dknv",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "W",
+      "U"
+    ],
+    "colorsB": [
+      "W",
+      "B"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r2_11",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 2,
+    "playerA": "p_muabgikw25j0",
+    "playerB": "p_mxm5rx9g0lfb",
+    "scoreA": 0,
+    "scoreB": 1,
+    "colorsA": [
+      "W",
+      "G"
+    ],
+    "colorsB": [
+      "U",
+      "B"
+    ],
+    "splashA": [
+      "U"
+    ],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r3_12",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 3,
+    "playerA": "p_mxm5rx9g0lfb",
+    "playerB": "p_mx36laut2ru4",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "U",
+      "B"
+    ],
+    "colorsB": [
+      "U",
+      "R"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r3_13",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 3,
+    "playerA": "p_mxm5qbfy98my",
+    "playerB": "p_mtq7yme9dknv",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "R"
+    ],
+    "colorsB": [
+      "W",
+      "B"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r3_14",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 3,
+    "playerA": "p_mtq7yme9feqx",
+    "playerB": "p_mxj8g8y0jwjy",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "W",
+      "B",
+      "G"
+    ],
+    "colorsB": [
+      "R",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r3_15",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 3,
+    "playerA": "p_mtq7yme9c395",
+    "playerB": "p_mx36d736t43h",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "W",
+      "R"
+    ],
+    "colorsB": [
+      "U",
+      "B"
+    ],
+    "splashA": [
+      "B"
+    ],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r3_16",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 3,
+    "playerA": "p_muabgikw25j0",
+    "playerB": "p_mx36d736zcb3",
+    "scoreA": 2,
+    "scoreB": 1,
+    "colorsA": [
+      "W",
+      "G"
+    ],
+    "colorsB": [
+      "W",
+      "U"
+    ],
+    "splashA": [
+      "U"
+    ],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
+  },
+  {
+    "id": "t_mxm5p3qfpiw4_r3_17",
+    "date": "2026-12-13",
+    "tournamentId": "t_mxm5p3qfpiw4",
+    "tournamentName": "Kamigawa Neon Dynasty",
+    "round": 3,
+    "playerA": "p_muu7ctq2vonk",
+    "playerB": "p_mtq7yme9o5zi",
+    "scoreA": 2,
+    "scoreB": 0,
+    "colorsA": [
+      "U",
+      "B"
+    ],
+    "colorsB": [
+      "U",
+      "B",
+      "G"
+    ],
+    "splashA": [],
+    "splashB": [],
+    "archetypesA": [],
+    "archetypesB": [],
+    "note": ""
   }
 ]
