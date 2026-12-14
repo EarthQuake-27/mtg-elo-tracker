@@ -22,6 +22,7 @@
     password: "mtgelo_group_password",
     months: "elo.standings.activeMonths",
     draft: "mtgelo_draft",
+    event: "mtgelo_event",
   };
   const store = {
     get(key) { try { return localStorage.getItem(key) || ""; } catch { return ""; } },

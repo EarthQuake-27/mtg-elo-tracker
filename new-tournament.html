@@ -7,17 +7,26 @@
 <meta name="referrer" content="no-referrer">
 <title>New tournament – Playgroup Elo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1f27'/%3E%3Cpath d='M6 23h6v-7H6zm7 0h6V9h-6zm7 0h6V13h-6z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=24">
-<script defer src="assets/js/config.js?v=24"></script>
-<script defer src="assets/js/elo.js?v=24"></script>
-<script defer src="assets/js/app.js?v=24"></script>
-<script defer src="assets/js/new-tournament.js?v=24"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=25">
+<script defer src="assets/js/config.js?v=25"></script>
+<script defer src="assets/js/elo.js?v=25"></script>
+<script defer src="assets/js/app.js?v=25"></script>
+<script defer src="assets/js/tournament-form.js?v=25"></script>
+<script defer src="assets/js/swiss.js?v=25"></script>
+<script defer src="assets/js/alerts.js?v=25"></script>
+<script defer src="assets/js/planner.js?v=25"></script>
+<script defer src="assets/js/new-tournament.js?v=25"></script>
 </head>
 <body data-page="new-tournament">
 <a class="skip" href="#main">Skip to content</a>
 <header></header>
 <main id="main">
-  <p class="muted">Loading…</p>
+  <div class="modes" role="group" aria-label="How to add a tournament">
+    <button type="button" class="btn" data-mode="live" aria-pressed="true">Run a tournament</button>
+    <button type="button" class="btn" data-mode="record" aria-pressed="false">Record a finished one</button>
+  </div>
+  <div id="live"><p class="muted">Loading…</p></div>
+  <div id="record" hidden></div>
   <noscript>This site needs JavaScript to compute the standings.</noscript>
 </main>
 </body>

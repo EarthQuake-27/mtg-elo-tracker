@@ -15,7 +15,41 @@ volta che qualcuno apre il sito.
 > condivisibile con chiunque nel gruppo). Questo file README, che è la tua
 > guida personale per pubblicarlo e mantenerlo, resta in italiano.
 
-## Come si registra un torneo
+## Come si gestisce un torneo
+
+La pagina **New Tournament** ha due modalità: **Run a tournament** (il torneo
+si gestisce dal vivo, è quella predefinita) e **Record a finished one** (per
+registrare un torneo già giocato).
+
+### Run a tournament (draft dal vivo)
+
+1. **Setup**: nomi dei giocatori, numero di round, minuti per round (a scatti di
+   5). Con più di 8 giocatori vengono creati più tavoli (preferibilmente pari,
+   es. 14 = 8+6; a richiesta tavoli da 10) e scegli se ai round 2 e 3 si può
+   giocare contro persone di un altro tavolo.
+2. **Conferma dei nomi**, poi estrazione **casuale** di tavoli e posti.
+3. **Draft**, poi "Draft done".
+4. **Round**: **Start round** fa partire il timer. La pagina non avanza mai da
+   sola, nemmeno a tempo scaduto: inserisci tutti i risultati e premi **OK**.
+   Prima di far partire il round successivo puoi correggere quello precedente.
+5. **Fine**: classifica, colori/splash/archetipi, **Save tournament**. Da qui
+   si può ancora correggere qualsiasi risultato (**Fix a result**).
+
+**Pairing**: al round 1 si gioca contro chi è seduto di fronte; poi svizzero,
+senza rivincite finché possibile. Dal round 4, con più tavoli, tutti giocano
+contro un altro tavolo (dove i numeri lo permettono) e i primi due si
+affrontano. Con giocatori dispari c'è un bye (3 punti, non conta per l'Elo e
+non compare nello storico). Classifica del torneo: 3 punti la vittoria, 1 il
+pareggio, poi OMW%, GW%, OGW%.
+
+**Tempo scaduto**: la pagina suona, e sul computer mostra anche una notifica
+(consenti le notifiche al primo **Start round**). La pagina deve restare aperta;
+sul telefono lo schermo resta acceso finché il round è in corso.
+
+Il torneo in corso resta salvato **solo nel browser da cui lo gestisci**, che
+deve avere il token (o la password) in Impostazioni per poterlo salvare.
+
+### Record a finished one
 
 Le partite del gruppo non sono mai "una tantum": si gioca sempre in mini-tornei
 di più turni (tipicamente 3) in cui ogni giocatore usa lo stesso mazzo per
@@ -83,7 +117,7 @@ player.html          → Statistiche individuali (?id=...)
 head-to-head.html     → Scontri diretti tra due giocatori (?a=id&b=id)
 archetypes.html       → Statistiche globali sugli archetipi (occorrenze + winrate)
 tournaments.html      → Elenco di tutti i tornei, con classifica finale e dettaglio turno per turno
-new-tournament.html   → Form per registrare un nuovo torneo (partecipanti + risultati turno per turno)
+new-tournament.html   → Torneo dal vivo, oppure registrazione di uno già giocato
 settings.html        → Password di gruppo o token GitHub (solo per chi inserisce i dati)
 assets/css/style.css  → Stile del sito
 assets/js/config.js   → Impostazioni del gruppo e parametri Elo
@@ -91,7 +125,11 @@ assets/js/elo.js      → Motore Elo e statistiche
 assets/js/app.js      → Parti comuni: intestazione, caricamento e salvataggio dati
 assets/js/pages.js    → Contenuto delle pagine
 assets/js/insights.js → Forma recente, serie, record, avversari e rivalità
-assets/js/new-tournament.js → Form del torneo
+assets/js/planner.js  → Torneo dal vivo: posti, round, timer, classifica
+assets/js/swiss.js    → Regole: tavoli, pairing svizzeri, spareggi
+assets/js/alerts.js   → Suono, notifica sul computer, schermo acceso
+assets/js/new-tournament.js → Registrazione di un torneo già giocato
+assets/js/tournament-form.js → Parti comuni alle due modalità (giocatori, mazzi, formato salvato)
 worker/worker.js      → Servizio Cloudflare che permette agli altri di salvare i tornei con la password di gruppo (vedi sezione 3)
 data/players.json     → Elenco giocatori
 data/matches.json     → Storico partite
